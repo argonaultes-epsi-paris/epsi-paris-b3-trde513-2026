@@ -103,3 +103,9 @@ Pouvoir sauvegarder les modifications entre 2 suppressions de conteneur
 docker volume create portainer_data
 docker run -d -p 10000:9443 --name portainer -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data --restart=always portainer/portainer-ce:lts
 ```
+## Exercice 3
+
+Récupérer et analyser l'image pour extraire un code caché dans l'image.
+
+L'image à récupérer est gaelroustan/secret:1.
+
