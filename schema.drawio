@@ -1,0 +1,25 @@
+<mxfile host="65bd71144e">
+    <diagram id="KOgoAl3KFkMdL1Db-_0d" name="exercice1">
+        <mxGraphModel dx="609" dy="1409" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="3" value="tpdocker" style="rounded=1;whiteSpace=wrap;html=1;verticalAlign=bottom;" vertex="1" parent="1">
+                    <mxGeometry x="130" y="110" width="220" height="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="5" value="postgres:latest" style="shape=document;whiteSpace=wrap;html=1;boundedLbl=1;verticalAlign=bottom;" vertex="1" parent="1">
+                    <mxGeometry x="300" y="-110" width="120" height="80" as="geometry"/>
+                </mxCell>
+                <mxCell id="6" value="" style="sketch=0;aspect=fixed;html=1;points=[];align=center;image;fontSize=12;image=img/lib/mscae/Docker.svg;" vertex="1" parent="1">
+                    <mxGeometry x="300" y="-100" width="36.59" height="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="2" value="" style="sketch=0;aspect=fixed;html=1;points=[];align=center;image;fontSize=12;image=img/lib/mscae/Docker.svg;" vertex="1" parent="1">
+                    <mxGeometry x="110" y="100" width="50" height="41" as="geometry"/>
+                </mxCell>
+                <mxCell id="7" value="psql" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;" vertex="1" parent="1">
+                    <mxGeometry x="196.58999999999997" y="170" width="140" height="41" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
