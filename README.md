@@ -76,3 +76,30 @@ docker run --rm -it --name clientpostgres postgres:latest psql -h 172.17.0.3 -U 
 ## Exercice 2
 
 Consulter la [documentation officielle de Portainer](https://docs.portainer.io/start/install-ce/server/docker).
+
+
+Commande à utiliser pour créer le conteneur portainer
+
+```bash
+docker run -d -p 10000:9443 --name portainer --restart=always portainer/portainer-ce:lts
+```
+
+Arrêter et détruire le conteneur nouvellement créé
+
+```bash
+docker stop portainer
+docker rm portainer
+```
+
+Recréer avec les options manquantes
+
+```bash
+docker run -d -p 10000:9443 --name portainer -v /var/run/docker.sock:/var/run/docker.sock  --restart=always portainer/portainer-ce:lts
+```
+
+Pouvoir sauvegarder les modifications entre 2 suppressions de conteneur
+
+```bash
+docker volume create portainer_data
+docker run -d -p 10000:9443 --name portainer -v /var/run/docker.sock:/var/run/docker.sock -v portainer_data:/data --restart=always portainer/portainer-ce:lts
+```
