@@ -41,4 +41,26 @@ docker exec -it tpdocker psql -h localhost -U postgres
 
 ### Connexion depuis un second conteneur basé sur la même image
 
-??
+#### Solution 1
+
+```bash
+docker run --rm --name clientpostgres -e POSTGRES_PASSWORD=password postgres:latest
+```
+
+Récupérer l'adresse IP
+
+```bash
+docker inspect tpdocker
+```
+
+Ou bien plus spécifiquement l'adresse IP privée affectée au conteneur au sein du réseau bridge
+
+```bash
+docker inspect tpdocker --format='{{.NetworkSettings.Networks.bridge.IPAddress}}'
+```
+
+Déclencher la connexion du client psql vers le serveur postgres hébergé par le conteneur tpdocker
+
+```bash
+docker exec -it clientpostgres psql -h 172.17.0.3 -U postgres
+```
