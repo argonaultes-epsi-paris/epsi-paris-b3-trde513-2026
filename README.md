@@ -109,8 +109,29 @@ Récupérer et analyser l'image pour extraire un code caché dans l'image.
 
 L'image à récupérer est `gaelroustan/secret:1`.
 
+Etape 1
+
+Lancer en premier plan
+
+```bash
+docker run gaelroustan/secret:1
+```
+
+Utiliser la commande `docker image history`
+
+```bash
+docker image history gaelroustan/secret:1
+```
+
+
 Pour construire des images sur une plateforme différente de la plateforme hébergeant le processus de construction :
 
 ```bash
 docker build --platform=arm64,amd64  -t gaelroustan/secret:1 -f secret1 .
 ```
+
+## Exercice 4
+
+Récupérer et analyser l'image pour extraire un code caché dans l'image.
+
+L'image à récupérer est `gaelroustan/secret:2`.
