@@ -107,5 +107,10 @@ docker run -d -p 10000:9443 --name portainer -v /var/run/docker.sock:/var/run/do
 
 Récupérer et analyser l'image pour extraire un code caché dans l'image.
 
-L'image à récupérer est gaelroustan/secret:1.
+L'image à récupérer est `gaelroustan/secret:1`.
 
+Pour construire des images sur une plateforme différente de la plateforme hébergeant le processus de construction :
+
+```bash
+docker build --platform=arm64,amd64  -t gaelroustan/secret:1 -f secret1 .
+```
