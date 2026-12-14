@@ -64,3 +64,11 @@ Déclencher la connexion du client psql vers le serveur postgres hébergé par l
 ```bash
 docker exec -it clientpostgres psql -h 172.17.0.3 -U postgres
 ```
+
+#### Solution 2
+
+Créer un conteneur en modifiant le processus démarré au départ
+
+```bash
+docker run --rm -it --name clientpostgres postgres:latest psql -h 172.17.0.3 -U postgres
+```
