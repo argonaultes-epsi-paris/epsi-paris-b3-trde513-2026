@@ -72,3 +72,7 @@ Créer un conteneur en modifiant le processus démarré au départ
 ```bash
 docker run --rm -it --name clientpostgres postgres:latest psql -h 172.17.0.3 -U postgres
 ```
+
+## Exercice 2
+
+Consulter la [documentation officielle de Portainer](https://docs.portainer.io/start/install-ce/server/docker).
