@@ -235,3 +235,38 @@ docker tag mysecret:20261215 gaelroustan/mysecret:20261215
 docker push gaelroustan/mysecret:20261215
 ```
 
+## Exercice compose
+
+1. Créer un fichier compose.yaml pour déclarer les différents services à créer.
+
+Déclencher la création des services référencés dans le fichier via la command `up`.
+
+```bash
+docker compose up
+```
+
+Ou bien spécifier explicitement le fichier de configuration
+
+```bash
+docker compose -f miniinfra/compose.yaml up
+```
+
+Lancer en tâche de fond les services, ajouter l'option `-d`
+
+```bash
+docker composer up -d
+```
+
+En cas d'erreur sur le démarrage d'un conteneur d'un service.
+
+```bash
+docker compose logs crm
+```
+
+Pour détruire complètement l'environnement plutôt que de faire des mises à jour
+
+```bash
+docker compose down
+```
+
+Attention à bien configurer l'accès à la dernière en consultant la [documentation](https://hub.docker.com/search?q=adminer).

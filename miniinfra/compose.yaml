@@ -1,0 +1,7 @@
+services:
+  crm:
+    image: postgres:16
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=pAssw0rd
+      - POSTGRES_DB=crm
