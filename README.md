@@ -135,3 +135,53 @@ docker build --platform=arm64,amd64  -t gaelroustan/secret:1 -f secret1 .
 Récupérer et analyser l'image pour extraire un code caché dans l'image.
 
 L'image à récupérer est `gaelroustan/secret:2`.
+
+```bash
+docker run gaelroustan/secret:2
+```
+
+Résultat
+
+```bash
+cat: /wrong/path/to/secret.txt: No such file or directory
+```
+
+Interprétation
+
+La commande `cat` est utilisée au démarrage du conteneur mais échoue car le fichier fourni n'existe pas.
+
+```bash
+docker image history gaelroustan/secret:2
+```
+
+Résultat
+
+```bash
+IMAGE          CREATED        CREATED BY                                      SIZE      COMMENT
+4e286871b34e   21 hours ago   CMD ["/wrong/path/to/secret.txt"]               0B        buildkit.dockerfile.v0
+<missing>      21 hours ago   ADD secret.txt . # buildkit                     12.3kB    buildkit.dockerfile.v0
+<missing>      21 hours ago   ENTRYPOINT ["cat"]                              0B        buildkit.dockerfile.v0
+<missing>      21 hours ago   WORKDIR /app/                                   8.19kB    buildkit.dockerfile.v0
+<missing>      22 hours ago   RUN /bin/sh -c apt update -y # buildkit         21.7MB    buildkit.dockerfile.v0
+<missing>      3 weeks ago    # debian.sh --arch 'amd64' out/ 'trixie' '@1…   134MB     debuerreotype 0.17
+```
+
+Solution 1 : modifier le point d'entrée pour vérifier la présence d'un fichier dans le dossier `/app`
+
+```bash
+docker run --entrypoint ls gaelroustan/secret:2 /app/
+```
+
+Modifier la commande pour afficher le contenu du fichier `/app/secret.txt`
+
+```bash
+docker run --entrypoint cat gaelroustan/secret:2 /app/secret.txt
+```
+
+Solution 2
+
+Ne pas modifier le point d'entrée
+
+```bash
+docker run gaelroustan/secret:2 /app/secret.txt
+```
