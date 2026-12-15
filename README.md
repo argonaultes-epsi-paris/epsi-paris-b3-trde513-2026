@@ -212,3 +212,26 @@ docker build -t mysecret:20261215 -f ./secret1/Dockerfile.secret1 ./secret1
 ```
 
 Pour vous documenter sur les instructions Dockerfile disponibles, voir la [documentation officielle](https://docs.docker.com/reference/dockerfile/).
+
+### Etape à suivre pour partager une image
+
+1. Créer un compte sur docker hub
+2. Créer un repository sur docker hub
+3. Se connecter avec avec ce compte depuis le CLI docker
+
+```bash
+docker login -u <account>
+```
+
+4. Créer un alias pour l'image à uploader
+
+```bash
+docker tag mysecret:20261215 gaelroustan/mysecret:20261215
+```
+
+5. Uploader l'image
+
+```bash
+docker push gaelroustan/mysecret:20261215
+```
+
