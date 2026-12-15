@@ -123,6 +123,16 @@ Utiliser la commande `docker image history`
 docker image history gaelroustan/secret:1
 ```
 
+Résultat
+
+```
+IMAGE          CREATED        CREATED BY                                      SIZE      COMMENT
+dc42dc8d3559   22 hours ago   CMD ["echo" "the first code is in a layer, u…   0B        buildkit.dockerfile.v0
+<missing>      22 hours ago   RUN /bin/sh -c echo "B320206" # buildkit        4.1kB     buildkit.dockerfile.v0
+<missing>      22 hours ago   RUN /bin/sh -c apt update -y # buildkit         21.7MB    buildkit.dockerfile.v0
+<missing>      3 weeks ago    # debian.sh --arch 'amd64' out/ 'trixie' '@1…   134MB     debuerreotype 0.17
+```
+
 
 Pour construire des images sur une plateforme différente de la plateforme hébergeant le processus de construction :
 
@@ -156,7 +166,7 @@ docker image history gaelroustan/secret:2
 
 Résultat
 
-```bash
+```
 IMAGE          CREATED        CREATED BY                                      SIZE      COMMENT
 4e286871b34e   21 hours ago   CMD ["/wrong/path/to/secret.txt"]               0B        buildkit.dockerfile.v0
 <missing>      21 hours ago   ADD secret.txt . # buildkit                     12.3kB    buildkit.dockerfile.v0
@@ -198,5 +208,7 @@ docker image history gaelroustan/secret:1
 Pour utiliser le fichier Dockerfile et déclencher la création d'une image en suivant les instructions présentes dans le fichier en question.
 
 ```bash
-docker build -t mysecret:20261215 .
+docker build -t mysecret:20261215 -f ./secret1/Dockerfile.secret1 ./secret1
 ```
+
+Pour vous documenter sur les instructions Dockerfile disponibles, voir la [documentation officielle](https://docs.docker.com/reference/dockerfile/).
