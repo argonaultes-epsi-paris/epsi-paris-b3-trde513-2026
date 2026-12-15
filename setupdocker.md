@@ -36,3 +36,10 @@ Etape 3
 ```bash
 sudo apt install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
 ```
+
+[Post Setup](https://docs.docker.com/engine/install/linux-postinstall/#manage-docker-as-a-non-root-user)
+
+```bash
+sudo groupadd docker
+sudo usermod -aG docker $USER
+```
