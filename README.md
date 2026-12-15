@@ -270,3 +270,9 @@ docker compose down
 ```
 
 Attention à bien configurer l'accès à la dernière en consultant la [documentation](https://hub.docker.com/search?q=adminer).
+
+Tester de se connecter à la base de données hr
+
+```bash
+docker compose exec hr mysql -u admin hr -p
+```

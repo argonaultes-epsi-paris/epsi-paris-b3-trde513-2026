@@ -5,3 +5,38 @@ services:
       - POSTGRES_USER=admin
       - POSTGRES_PASSWORD=pAssw0rd
       - POSTGRES_DB=crm
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  erp:
+    image: postgres:17
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=pAssw0rd
+      - POSTGRES_DB=erp
+
+  hr:
+    image: mysql:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=pAssw0rd
+      - MYSQL_USER=admin
+      - MYSQL_PASSWORD=pAssw0rd
+      - MYSQL_DATABASE=hr
+
+  dbmanagement:
+    image: adminer:latest
+    ports:
+      - "8080:8080"
+    depends_on:
+      hr:
+        condition: service_started
+      erp:
+        condition: service_started
+      crm:
+        condition: service_healthy
+
+
