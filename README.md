@@ -194,3 +194,9 @@ Afficher les étapes de création de l'image
 ```bash
 docker image history gaelroustan/secret:1
 ```
+
+Pour utiliser le fichier Dockerfile et déclencher la création d'une image en suivant les instructions présentes dans le fichier en question.
+
+```bash
+docker build -t mysecret:20261215 .
+```
