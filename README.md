@@ -185,3 +185,12 @@ Ne pas modifier le point d'entrée
 ```bash
 docker run gaelroustan/secret:2 /app/secret.txt
 ```
+## Exercice 5 : Création de l'image secret:1
+
+Prérequis : installer l'extension containers dans [VSCode](https://marketplace.visualstudio.com/items?itemName=ms-azuretools.vscode-containers)/[Codium](https://open-vsx.org/vscode/item?itemName=ms-azuretools.vscode-containers).
+
+Afficher les étapes de création de l'image
+
+```bash
+docker image history gaelroustan/secret:1
+```
